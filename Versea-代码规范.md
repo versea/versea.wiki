@@ -158,8 +158,9 @@ function getBar(foo) {
 }
 ```
 
-调用函数的函数和被调函数应放在较近的位置，理想情况下，应将调用其他函数的函数写在被调用函数的上方。
+8. 调用函数的函数和被调函数应放在较近的位置，理想情况下，应将调用其他函数的函数写在被调用函数的上方。
 
+```js
 // bad
 class PerformanceReview {
   constructor(employee) {
@@ -233,9 +234,11 @@ class PerformanceReview {
  
 let review = new PerformanceReview(employee);
 review.perfReview();
-If&For
-被比较的值在左边
+```
 
+#### If&For
+1. 被比较的值在左边
+```js
 // bad
 if (1 < foo && 3 > foo) {}
  
@@ -247,8 +250,10 @@ if (foo > 1 && foo < 3) {}
  
 const Bar = 3
 if (foo === Bar) {}
-不要使用双重否定
+```
 
+2. 不要使用双重否定
+```js
 // bad
 let isNotdisabled = true
  
@@ -262,8 +267,10 @@ let isDisabled = false;
 if (isDisabled) {
    ...blabla
 }
-不要否定条件
+```
 
+3. 不要否定条件
+```js
 // bad
 if (!(foo > 10)) {  
   ...blabla
@@ -273,12 +280,15 @@ if (!(foo > 10)) {
 if (foo <= 10) {  
   ...blabla
 }
-把简单的逻辑判断放前面，复杂的逻辑判断放后面
-判断条件较为复杂时，考虑封装成函数
-一次循环应该只做一次事情，不要害怕多次循环
-数组操作
-调用数组的方法时，操作应当与方法名对应
+```
+4. 把简单的逻辑判断放前面，复杂的逻辑判断放后面
+5. 判断条件较为复杂时，考虑封装成函数
+6. 一次循环应该只做一次事情，不要害怕多次循环
 
+#### 数组操作
+1. 调用数组的方法时，操作应当与方法名对应
+
+```js
 // bad
 let array = [{}, {}]
 array = array.map(item => {
@@ -294,8 +304,11 @@ const newArray = array.map(item => {
     a: 1,
   };
 });
-尽量使用具有含义的方法(filter, map)取代无含义表达的方法(forEach, reduce)
+```
 
+2. 尽量使用具有含义的方法(filter, map)取代无含义表达的方法(forEach, reduce)
+
+```js
 // bad
 const newArray = array.reduce((prev, current) => {
   if (current.a) {
@@ -314,23 +327,28 @@ const newArray = array
     ...item,
     b: 1,
   }));
-命名
-不要用宽泛、无意义的名字，如：data，info
-缩略语要么全小写，要么全大写
-非缩略语应使用驼峰命名
-不要使用2/4来表达英文to/for
-不要使用缩写
-函数名不需要重复参数内容
-函数名应该动宾短语
-注释
-不要用注释删除代码，如需删除代码，请直接删除
-注释应遵循 jsdoc 规范
-中英文之间应该有空白
-特殊实现需要注释
-命名清晰的地方，不要添加无意义的注释
-ES+
-不要 async 和 promise.then 混用
+```
 
+#### 命名
+1. 不要用宽泛、无意义的名字，如：data，info
+2. 缩略语要么全小写，要么全大写
+3. 非缩略语应使用驼峰命名
+4. 不要使用2/4来表达英文to/for
+5. 不要使用缩写
+6. 函数名不需要重复参数内容
+7. 函数名应该动宾短语
+
+#### 注释
+1. 不要用注释删除代码，如需删除代码，请直接删除
+2. 注释应遵循 jsdoc 规范
+3. 中英文之间应该有空白
+4. 特殊实现需要注释
+5. 命名清晰的地方，不要添加无意义的注释
+
+#### ES+
+1. 不要 async 和 promise.then 混用
+
+```js
 // bad
 async function foo() {
   await bar();
@@ -344,22 +362,27 @@ async function foo() {
   const { data } = await zoo();
   return data + 1;
 }
-使用模版字符串
+```
 
+2.使用模版字符串
+```js
 // bad
 const foo = 'zoo' + bar;
  
 // good
 const foo = `zoo${bar}`;
-单一职责
-文件职责单一，导出的函数/变量的职责必须与文件职责高度一致
-一个函数只负责一个职责，同一层级的逻辑细节不要拆分
-一致性
-不要混用 camel、snake 命名（后端接口字段除外）
-命名和代码实现保持一致
-注释和实现保持一致
-函数参数与传值一致性（这个需要根据函数实现的功能再细看参数是否可以尽量一致，这条规则并不能一刀切）
+```
 
+#### 单一职责
+1. 文件职责单一，导出的函数/变量的职责必须与文件职责高度一致
+2. 一个函数只负责一个职责，同一层级的逻辑细节不要拆分
+
+#### 一致性
+1. 不要混用 camel、snake 命名（后端接口字段除外）
+2. 命名和代码实现保持一致
+3. 注释和实现保持一致
+4. 函数参数与传值一致性（这个需要根据函数实现的功能再细看参数是否可以尽量一致，这条规则并不能一刀切）
+```js
 // bad: item, name, key 都表示同一个变量 
 foo.map(item => a(item))
  
@@ -381,9 +404,10 @@ function a(key) {
 function b(key) {
   console.log(key)
 }
-其他
-不要使用魔法运算符格式化
-
+```
+#### 其他
+1. 不要使用魔法运算符格式化
+```js
 const foo = '123';
 const bar = +foo; // bad
 const bar = Number(foo); // good
@@ -395,8 +419,10 @@ const bar = parseInt(foo); // good
 const foo = 122.2
 const bar = '' + foo; // bad
 const bar = String(foo); // good
-不要使用多级三目运算符
+```
 
+2. 不要使用多级三目运算符
+```js
 // bad
 const foo = bar ? 1 : zoo ? 2 : baz ? 3 : 4;
  
@@ -413,9 +439,10 @@ if (bar) {
 } else if (baz) {
   foo = 3;
 }
-不要增加无意义的空行，每一个空行应该有其具体意义
-不要使用传递聚合类的 this
-
+```
+3. 不要增加无意义的空行，每一个空行应该有其具体意义
+4. 不要使用传递聚合类的 this
+```js
 // bad
 class Foo {
   constructor() {
@@ -459,5 +486,4 @@ class Bar {
 class Zoo {
   getZoo() {}
 }
- 
-// 更好的方式应该考虑 DI
+```
