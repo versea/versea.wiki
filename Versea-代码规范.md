@@ -341,7 +341,7 @@ const newArray = array
 #### 注释
 1. 不要用注释删除代码，如需删除代码，请直接删除
 2. 注释应遵循 jsdoc 规范
-3. 中英文之间应该有空白
+3. 中英文之间应该有空格
 4. 特殊实现需要注释
 5. 命名清晰的地方，不要添加无意义的注释
 
@@ -441,7 +441,7 @@ if (bar) {
 }
 ```
 3. 不要增加无意义的空行，每一个空行应该有其具体意义
-4. 不要使用传递聚合类的 this
+4. 不要使用传递容器类的 this
 ```js
 // bad
 class Foo {
@@ -451,7 +451,7 @@ class Foo {
   }
  
   getFoo() {
-    return this.bar.getBar(this); // Foo 是聚合类，将 this 传入 Bar，Bar 具有 Foo 的所有能力，这里产生了不可预期的 this
+    return this.bar.getBar(this); // Foo 是容器类，将 this 传入 Bar，Bar 具有 Foo 的所有能力，这里产生了不可预期的 this
   }
 }
  
